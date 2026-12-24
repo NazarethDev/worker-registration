@@ -1,9 +1,9 @@
 import jwt from 'jsonwebtoken';
-import { secret } from "./enviromentVariablesProvider.js";
+import { secret } from './enviromentVariablesProvider.js';
 import { HttpStatusCode } from 'axios';
+import { user } from '../model/userModel.js';
 
-
-export const authMiddleware = (req, res, next) => {
+export const authMiddleware = async (req, res, next) => {
     const authHeader = req.headers.authorization;
 
     if (!authHeader) {
@@ -22,11 +22,29 @@ export const authMiddleware = (req, res, next) => {
         return res.status(HttpStatusCode.Unauthorized).json({ message: 'Token malformatado.' });
     }
 
+    let decoded;
     try {
-        const decoded = jwt.verify(token, secret);
-        req.userId = decoded.id;
-        return next();
+        decoded = jwt.verify(token, secret);
     } catch (err) {
         return res.status(HttpStatusCode.Unauthorized).json({ message: 'Token inválido ou expirado.' });
     }
-};
+
+    try {
+        let role = decoded.role;
+
+        if (!role) {
+            const dbUser = await user.findById(decoded.id).select('role').lean();
+            if (!dbUser) {
+                return res.status(HttpStatusCode.Unauthorized).json({ message: 'Usuário não encontrado.' });
+            }
+            role = dbUser.role;
+        }
+
+        req.userId = decoded.id;
+        req.userRole = role;
+        req.user = { id: decoded.id, role };
+        return next();
+    } catch (err) {
+        return res.status(HttpStatusCode.InternalServerError).json({ message: 'Erro ao validar usuário.' });
+    }
+}; 

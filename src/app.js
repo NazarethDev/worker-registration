@@ -3,6 +3,10 @@ import cors from "cors";
 
 import { corsOptions } from "./config/corsOptions.js";
 import { authMiddleware } from "./config/authMiddleware.js";
+import { requireRole } from "./config/roleMiddleware.js";
+
+import { USER_ROLES } from './utils/rolesUtils.js';
+
 
 import userRouter from "./routes/userRoutes.js";
 

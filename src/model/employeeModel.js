@@ -25,6 +25,13 @@ const employeeSchema = new mongoose.Schema(
             lowercase: true,
             trim: true
         },
+        telefone: {
+            type: String,
+            required: true,
+            unique: true,
+            lowercase: true,
+            trim: true
+        },
         status: {
             type: String,
             enum: ["convidado", "em_andamento", "em_analise", "concluido"],

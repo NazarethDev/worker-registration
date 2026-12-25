@@ -2,6 +2,7 @@ export const CANDIDATE_UPDATABLE_FIELDS = [
     "nomeSocial",
     "dataNascimento",
     "cpf",
+    "telefone",
     "endereco",
     "sexo",
     "identidadeGenero",

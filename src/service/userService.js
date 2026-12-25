@@ -1,4 +1,5 @@
 import * as repo from "../repository/userRepository.js";
+import * as employeeRepo from "../repository/employeeRepository.js";
 
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
@@ -16,6 +17,16 @@ export async function createUser(data) {
         password: hashedPassword,
         role: nomalizedRole
     });
+
+    if (nomalizedRole == 'candidato') {
+        data = {
+            user: user._id,
+            nomeCompleto: user.nome,
+            email: user.email,
+            status: 'convidado'
+        }
+        await employeeRepo.createEmployeeAccess(data)
+    } 
 
     return await authenticateUser({
         email: data.email,

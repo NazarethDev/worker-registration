@@ -9,5 +9,5 @@ export async function createUser(data) {
 }
 
 export async function deleteUser(id) {
-    return await user.deleteOne(id);
+    return await user.deleteOne({ _id: id });
 }

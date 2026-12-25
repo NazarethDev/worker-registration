@@ -45,7 +45,7 @@ export async function updateEmployeeByCandidate(userId, payload) {
     return await employee.findOneAndUpdate(
         { user: userId },
         { $set: safeSet },
-        { new: true, runValidators: true }
+        { returnDocument: "after", runValidators: true }
     );
 }
 
@@ -58,6 +58,6 @@ export async function updateEmployeeByRH(employeeId, payload) {
     return await employee.findByIdAndUpdate(
         employeeId,
         { $set: safeSet },
-        { new: true, runValidators: true }
+        { returnDocument: "after", runValidators: true }
     );
 }

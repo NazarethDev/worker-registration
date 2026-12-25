@@ -9,6 +9,7 @@ import { USER_ROLES } from './utils/rolesUtils.js';
 
 
 import userRouter from "./routes/userRoutes.js";
+import employeeRouter from "./routes/employeeRouter.js";
 
 const app = express();
 
@@ -16,5 +17,6 @@ app.use(cors(corsOptions));
 app.use(express.json());
 
 app.use('/user', userRouter);
+app.use('/', employeeRouter);
 
 export default app;

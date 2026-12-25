@@ -1,1 +1,1 @@
-import { docs } from "../model/document.js"
+import { docs } from "../model/documentModel.js"

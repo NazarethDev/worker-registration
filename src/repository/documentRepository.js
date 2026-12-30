@@ -1,1 +1,27 @@
-import { docs } from "../model/documentModel.js"
+import { docs } from "../model/documentModel.js";
+
+export const documentRepository = {
+    findByEmployeeId(employeeId) {
+        return docs.findOne({ employee: employeeId });
+    },
+
+    upsertDocEntry(employeeId, docType, entry) {
+        return docs.findOneAndUpdate(
+            { employee: employeeId },
+            { $set: { [docType]: entry } },
+            { upsert: true, new: true, setDefaultsOnInsert: true }
+        );
+    },
+
+    resetDocEntry(employeeId, docType) {
+        return docs.findOneAndUpdate(
+            { employee: employeeId },
+            {
+                $set: {
+                    [docType]: { uploaded: false, url: null, fileId: null }
+                }
+            },
+            { new: true }
+        );
+    }
+};

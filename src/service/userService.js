@@ -1,6 +1,8 @@
 import * as repo from "../repository/userRepository.js";
 import * as employeeRepo from "../repository/employeeRepository.js";
 
+import { sendCandidateInviteEmail } from "../integrations/mailClient.js";
+
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
@@ -18,6 +20,9 @@ export async function createUser(data, { createdBy } = {}) {
         role: normalizedRole
     });
 
+    let emloyeeRecord = null;
+    let inviteEmailSent = false;
+
     if (normalizedRole === "candidato") {
         try {
             await employeeRepo.createEmployeeAccess({
@@ -30,6 +35,19 @@ export async function createUser(data, { createdBy } = {}) {
         } catch (error) {
             await repo.deleteUser(createdUser._id).catch(() => { });
             throw error;
+        }
+
+        try {
+            await sendCandidateInviteEmail({
+                to: createdUser.email,
+                nome: createdUser.nome,
+                email: createdUser.email,
+                temporaryPassword: data.password
+            });
+            inviteEmailSent = true;
+        } catch (mailError) {
+            
+            console.error("Falha ao enviar e-mail de convite:", mailError.message);
         }
     }
 

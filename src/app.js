@@ -11,6 +11,7 @@ import { USER_ROLES } from './utils/rolesUtils.js';
 import userRouter from "./routes/userRoutes.js";
 import employeeRouter from "./routes/employeeRouter.js";
 import documentRouter from "./routes/documentRoutes.js";
+import rhRouter from "./routes/rhRouter.js";
 
 const app = express();
 
@@ -20,5 +21,6 @@ app.use(express.json());
 app.use('/user', userRouter);
 app.use('/', employeeRouter);
 app.use('/document', documentRouter);
+app.use('/', rhRouter);
 
 export default app;

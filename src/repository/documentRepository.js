@@ -9,7 +9,7 @@ export const documentRepository = {
         return docs.findOneAndUpdate(
             { employee: employeeId },
             { $set: { [docType]: entry } },
-            { upsert: true, new: true, setDefaultsOnInsert: true }
+            { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
         );
     },
 
@@ -21,7 +21,7 @@ export const documentRepository = {
                     [docType]: { uploaded: false, url: null, fileId: null }
                 }
             },
-            { new: true }
+            { returnDocument: 'after' }
         );
     }
 };

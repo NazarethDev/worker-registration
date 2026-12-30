@@ -27,8 +27,6 @@ const employeeSchema = new mongoose.Schema(
         },
         telefone: {
             type: String,
-            required: true,
-            unique: true,
             lowercase: true,
             trim: true
         },
@@ -108,5 +106,15 @@ const employeeSchema = new mongoose.Schema(
     },
     { timestamps: true }
 );
+
+employeeSchema.virtual("documents", {
+    ref: "document",
+    localField: "_id",
+    foreignField: "employee",
+    justOne: true
+});
+
+employeeSchema.set("toJSON", { virtuals: true });
+employeeSchema.set("toObject", { virtuals: true });
 
 export const employee = mongoose.model("employee", employeeSchema);

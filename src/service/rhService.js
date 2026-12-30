@@ -1,4 +1,5 @@
 import * as employeeRepo from "../repository/employeeRepository.js";
+import { documentRepository } from "../repository/documentRepository.js";
 
 export async function listAdmissions(queryParams = {}) {
     const filter = {};

@@ -1,4 +1,7 @@
 import { employee } from "../model/employeeModel.js";
+import { docs } from "../model/documentModel.js";
+
+
 import { CANDIDATE_UPDATABLE_FIELDS, RH_UPDATABLE_FIELDS, sanitizeEmployeeUpdate } from "../utils/employeeFields.js";
 
 export async function createEmployeeAccess(data) {
@@ -14,7 +17,11 @@ export async function findAllEmployees(filter = {}) {
 }
 
 export async function findEmployeeById(employeeId, { includeSensitive = false } = {}) {
-    const query = employee.findById(employeeId).populate("user", "nome email role");
+    const query = employee
+        .findById(employeeId)
+        .populate("user", "nome email role")
+        .populate("documents");
+
     if (includeSensitive) {
         query.select("+identidadeGenero");
     }
@@ -22,10 +29,14 @@ export async function findEmployeeById(employeeId, { includeSensitive = false } 
 }
 
 export async function findEmployeeByUserId(userId, { includeSensitive = false } = {}) {
-    const query = employee.findOne({ user: userId });
+    const query = employee
+        .findOne({ user: userId })
+        .populate("documents");
+
     if (includeSensitive) {
         query.select("+identidadeGenero");
     }
+
     return await query;
 }
 
@@ -60,4 +71,8 @@ export async function updateEmployeeByRH(employeeId, payload) {
         { $set: safeSet },
         { returnDocument: "after", runValidators: true }
     );
+}
+
+export async function findDocumentsByEmployeeId(employeeId) {
+    return await docs.findOne({ employee: employeeId }).lean();
 }

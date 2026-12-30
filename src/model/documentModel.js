@@ -15,7 +15,8 @@ const documentSchema = new mongoose.Schema(
             unique: true,
             index: true
         },
-        identificacao: docEntry,
+        identificacaoFrente: docEntry,
+        identificacaoVerso: docEntry,
         comprovanteResidencia: docEntry,
         carteiraTrabalho: docEntry,
         certidao: docEntry,

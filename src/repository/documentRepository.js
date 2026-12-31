@@ -23,5 +23,9 @@ export const documentRepository = {
             },
             { returnDocument: 'after' }
         );
+    },
+    
+    deleteByEmployeeId(employeeId) {
+        return docs.findOneAndDelete({ employee: employeeId });
     }
 };

@@ -106,3 +106,35 @@ export async function getDriveFileStream(fileId) {
         stream: stream.data
     };
 }
+
+export async function deleteDriveFileSafe(fileId) {
+    if (!fileId) return { fileId, deleted: false, reason: "missing_id" };
+
+    try {
+        await drive.files.delete({ fileId });
+        return { fileId, deleted: true };
+    } catch (err) {
+        if (err?.code === 404 || err?.status === 404) {
+            return { fileId, deleted: false, reason: "not_found" };
+        }
+        throw err;
+    }
+}
+
+export async function findEmployeeFolderId(employeeName) {
+    const safeName = sanitizeName(employeeName);
+    const query = [
+        `name='${safeName}'`,
+        `'${ROOT_FOLDER_ID}' in parents`,
+        "mimeType='application/vnd.google-apps.folder'",
+        "trashed=false"
+    ].join(" and ");
+
+    const { data } = await drive.files.list({
+        q: query,
+        fields: "files(id)",
+        spaces: "drive"
+    });
+
+    return data.files?.[0]?.id ?? null;
+}

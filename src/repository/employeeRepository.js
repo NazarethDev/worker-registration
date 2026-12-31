@@ -76,3 +76,15 @@ export async function updateEmployeeByRH(employeeId, payload) {
 export async function findDocumentsByEmployeeId(employeeId) {
     return await docs.findOne({ employee: employeeId }).lean();
 }
+
+export async function deleteEmployeeById(employeeId) {
+    return await employee.findByIdAndDelete(employeeId);
+}
+
+export async function unlinkUserFromEmployee(employeeId) {
+    return await employee.findByIdAndUpdate(
+        employeeId,
+        { $unset: { user: "" } },
+        { returnDocument: "after" }
+    );
+}

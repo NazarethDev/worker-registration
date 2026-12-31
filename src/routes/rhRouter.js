@@ -11,5 +11,6 @@ rhRouter.use(authMiddleware, requireRole(ROLE_RH));
 rhRouter.get("/admissions", rhController.listAdmissions);
 rhRouter.get("/admissions/:id", rhController.getAdmissionById);
 rhRouter.put("/admissions/:id", rhController.updateAdmission);
+rhRouter.delete("/admissions/:id", rhController.deleteAdmission);
 
 export default rhRouter;

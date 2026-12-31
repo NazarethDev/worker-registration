@@ -10,5 +10,6 @@ employeeRouter.use(authMiddleware);
 
 employeeRouter.get("/me", requireRole(ROLE_CANDIDATO, ROLE_RH), employeeController.getMe);
 employeeRouter.put("/me", requireRole(ROLE_CANDIDATO), employeeController.updateMe);
+employeeRouter.delete("/employees/me", authMiddleware, employeeController.deleteMyAccount);
 
 export default employeeRouter;

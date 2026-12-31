@@ -32,6 +32,14 @@ const userSchema = new mongoose.Schema(
         },
         inviteExpiresAt: {
             type: Date
+        },
+        resetPasswordTokenHash: {
+            type: String,
+            select: false
+        },
+        resetPasswordExpiresAt: {
+            type: Date,
+            select: false
         }
     },
     { timestamps: true }

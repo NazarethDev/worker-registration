@@ -5,7 +5,7 @@ import { MAIL_HOST, MAIL_PORT, MAIL_SECURE, MAIL_USER, MAIL_PASS, MAIL_FROM, FRO
 const transporter = nodemailer.createTransport({
     host: MAIL_HOST,
     port: Number(MAIL_PORT) || 465,
-    secure:MAIL_SECURE === "true", // true p/ porta 465, false p/ 587
+    secure: MAIL_SECURE === "true",
     auth: {
         user: MAIL_USER,
         pass: MAIL_PASS
@@ -48,6 +48,45 @@ export async function sendCandidateInviteEmail({ to, nome, email, temporaryPassw
 
             <p style="font-size: 13px; color: #555; margin-top: 16px;">
                 Por segurança, você deverá alterar sua senha no primeiro acesso.
+            </p>
+        </div>
+    `;
+
+    return await transporter.sendMail({
+        from: MAIL_FROM || MAIL_USER,
+        to,
+        subject,
+        text,
+        html
+    });
+}
+
+export async function sendPasswordResetEmail({ to, nome, resetUrl, expiresInMinutes = 15 }) {
+    const subject = "Redefinição de senha - Coleta de documentos";
+
+    const text = [
+        `Olá, ${nome}!`,
+        "",
+        "Recebemos uma solicitação para redefinir a senha da sua conta.",
+        `Acesse o link a seguir para criar uma nova senha: ${resetUrl}`,
+        "",
+        `Este link expira em ${expiresInMinutes} minutos.`,
+        "Se você não solicitou essa alteração, ignore este e-mail."
+    ].join("\n");
+
+    const html = `
+        <div style="font-family: Arial, sans-serif; color: #222; line-height: 1.5; max-width: 560px;">
+            <h2 style="margin-bottom: 8px;">Olá, ${nome}!</h2>
+            <p>Recebemos uma solicitação para redefinir a senha da sua conta.</p>
+
+            <p style="margin: 18px 0;">
+                <a href="${resetUrl}" style="display: inline-block; padding: 10px 16px; background: #0d6efd; color: #fff; text-decoration: none; border-radius: 4px;">
+                    Redefinir senha
+                </a>
+            </p>
+
+            <p style="font-size: 13px; color: #555;">
+                Este link expira em ${expiresInMinutes} minutos. Se você não solicitou essa alteração, ignore este e-mail.
             </p>
         </div>
     `;

@@ -5,7 +5,8 @@
   "description": "A Node.js project that uses Mongoose for database management and stores uploaded image and text files on Google Drive via the official Google API. This is a simple solution for managing and organizing the processing of documents during the employee onboarding process.",
   "main": "index.js",
   "scripts": {
-    "dev": "node src/server.js"
+    "dev": "node src/server.js",
+    "start": "node src/server.js"
   },
   "repository": {
     "type": "git",

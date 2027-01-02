@@ -2,6 +2,8 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
+export const CORS_ORIGINS = process.env.CORS_ORIGINS;
+
 export const dbPath = process.env.MONGO_PATH;
 
 export const appPort = process.env.APP_PORT || 3001;

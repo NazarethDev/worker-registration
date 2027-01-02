@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { dbPath } from "../config/enviromentVariablesProvider.js";
+import { dbPath } from "./environmentVariablesProvider.js";
 
 let cached = global.mongoose || { conn: null, promise: null };
 global.mongoose = cached;

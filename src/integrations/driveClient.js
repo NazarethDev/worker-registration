@@ -1,7 +1,7 @@
 import { drive as createDriveClient } from "@googleapis/drive";
 import { OAuth2Client } from "google-auth-library";
 import { Readable } from "node:stream";
-import { GDRIVE_CLIENT_ID, GDRIVE_CLIENT_SECRET, GDRIVE_REFRESH_TOKEN, GDRIVE_ROOT_FOLDER_ID } from "../config/enviromentVariablesProvider.js"
+import { GDRIVE_CLIENT_ID, GDRIVE_CLIENT_SECRET, GDRIVE_REFRESH_TOKEN, GDRIVE_ROOT_FOLDER_ID } from "../config/environmentVariablesProvider.js"
 
 const auth = new OAuth2Client(GDRIVE_CLIENT_ID, GDRIVE_CLIENT_SECRET);
 auth.setCredentials({ refresh_token: GDRIVE_REFRESH_TOKEN });

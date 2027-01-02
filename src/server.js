@@ -1,5 +1,5 @@
 import app from "./app.js";
-import { appPort } from "./config/enviromentVariablesProvider.js";
+import { appPort } from "./config/environmentVariablesProvider.js";
 import { connectDB } from "./config/database.js";
 
 async function startServer() {

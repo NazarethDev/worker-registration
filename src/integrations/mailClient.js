@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
 
-import { MAIL_HOST, MAIL_PORT, MAIL_SECURE, MAIL_USER, MAIL_PASS, MAIL_FROM, FRONTEND_URL } from "../config/enviromentVariablesProvider.js";
+import { MAIL_HOST, MAIL_PORT, MAIL_SECURE, MAIL_USER, MAIL_PASS, MAIL_FROM, FRONTEND_URL } from "../config/environmentVariablesProvider.js";
 
 const transporter = nodemailer.createTransport({
     host: MAIL_HOST,

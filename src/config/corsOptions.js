@@ -1,7 +1,9 @@
-import cors from "cors";
-import { CORS_ORIGINS } from "./enviromentVariablesProvider.js";
+import { CORS_ORIGINS as RAW_CORS_ORIGINS } from "./environmentVariablesProvider.js";
 
-const CORS_ORIGINS = CORS_ORIGINS?.split(",") || [];
+const allowedOrigins = (RAW_CORS_ORIGINS ?? "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
 
 export const corsOptions = {
     origin: (origin, callback) => {
@@ -9,7 +11,7 @@ export const corsOptions = {
             return callback(null, true);
         }
 
-        if (CORS_ORIGINS.includes(origin)) {
+        if (allowedOrigins.includes(origin)) {
             return callback(null, true);
         }
 

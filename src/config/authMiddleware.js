@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-import { secret } from './enviromentVariablesProvider.js';
+import { secret } from './environmentVariablesProvider.js';
 import { HttpStatusCode } from 'axios';
 import { user } from '../model/userModel.js';
 

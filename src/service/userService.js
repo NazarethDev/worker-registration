@@ -10,7 +10,7 @@ import { HttpStatusCode } from "axios";
 
 const RESET_TOKEN_TTL_MS = 15 * 60 * 1000; // 15 minutos
 
-import { tokenValidLimit, secret } from "../config/enviromentVariablesProvider.js";
+import { tokenValidLimit, secret } from "../config/environmentVariablesProvider.js";
 import { normalizeRole } from "../utils/rolesUtils.js"
 
 export async function createUser(data, { createdBy } = {}) {
